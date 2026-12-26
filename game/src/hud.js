@@ -28,11 +28,15 @@ export function drawQuestTracker(ctx, state) {
   ctx.fillText(state.inBoat
     ? 'Berlayar: WASD / panah · E turun di dermaga · M peta'
     : 'Jalan: WASD / panah · Shift lari · E naik perahu · M peta', 36, 98);
-  // Lantern pips.
+  // Lantern pips: collected lanterns glow, the rest stay dim outlines.
   for (let i = 0; i < 5; i++) {
     const x = 332 + i * 15, y = 40;
     ctx.fillStyle = i < state.lanterns ? '#ffd664' : 'rgba(255,255,255,0.22)';
     ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI * 2); ctx.fill();
+    if (i < state.lanterns) {
+      ctx.strokeStyle = 'rgba(255,214,100,0.55)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(x, y, 9, 0, Math.PI * 2); ctx.stroke();
+    }
   }
   // Timer.
   ctx.fillStyle = '#eaf4ff';
